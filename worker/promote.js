@@ -7,7 +7,7 @@ import { promoQueue } from "../vendor/ultrastable/promoqueue.js";
 import SH from "../vendor/ultrastable/stakeholders.json" with { type: "json" };
 import { ENTRIES, CATEGORIES, DIRECTION, STRENGTH } from "./entries.js";
 
-export const SITE = "https://unlearn.ultrastable.org";
+export const SITE = "https://unlearn.ultrastable.app";
 export const HOOK = "Unlearn runs on Ultrastable.";
 export const START = "2026-11-23", EVERY_DAYS = 2;
 

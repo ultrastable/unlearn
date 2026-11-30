@@ -12,7 +12,7 @@ export const EVIDENCE = {
   recheck_days: 7,          // freshness: every entry must have been checked within this many days (GET /api/freshness)
   retry_unresolved_days: 14,
   review_after_leads: 3,    // an entry with this many unreviewed new reviews is flagged for re-grading
-  ua: "unlearn-evidence-loop/1 (+https://unlearn.ultrastable.org/how)"
+  ua: "unlearn-evidence-loop/1 (+https://unlearn.ultrastable.app/how)"
 };
 
 const words = s => String(s || "").toLowerCase().replace(/<[^>]+>/g, " ").split(/[^a-z0-9]+/).filter(w => w.length > 2);

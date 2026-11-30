@@ -57,6 +57,6 @@ test('a write route read with GET says it takes POST, so a page that posts to it
 test('the manifest names this system and the claims list every statement', async () => {
   const real = await site();
   const m = await (await real('/.well-known/ultrastable.json')).json(), c = await (await real('/claims.json')).json();
-  assert.equal(m.ultrastable, 1); assert.equal(m.url, 'https://unlearn.ultrastable.org'); assert.equal(m.repo, 'https://github.com/ultrastable/unlearn');
+  assert.equal(m.ultrastable, 1); assert.equal(m.url, 'https://unlearn.ultrastable.app'); assert.equal(m.repo, 'https://github.com/ultrastable/unlearn');
   assert.deepEqual(c.statements.map(s => s.id), SPEC.statements.map(s => s.id));
 });

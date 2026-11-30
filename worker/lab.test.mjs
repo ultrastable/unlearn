@@ -193,7 +193,7 @@ test('the JSON Feed carries the same items as the Atom feed, and the favicon is 
   const r = await handle(get('/feed.json'), env, now);
   assert.equal(r.status, 200); assert.match(r.headers.get('content-type'), /application\/feed\+json/);
   const j = await r.json();
-  assert.equal(j.version, 'https://jsonfeed.org/version/1.1'); assert.equal(j.feed_url, 'https://unlearn.ultrastable.org/feed.json');
+  assert.equal(j.version, 'https://jsonfeed.org/version/1.1'); assert.equal(j.feed_url, 'https://unlearn.ultrastable.app/feed.json');
   assert.ok(j.items.length >= 30, 'thirty days of myth of the day');
   for (const i of j.items) { assert.ok(i.id && i.url && i.title && i.content_text && i.date_published); assert.ok(Array.isArray(i.tags) && i.tags.length); assert.equal(typeof i._depth, 'number'); assert.ok(i._kind); }
   const atom = await (await handle(get('/feed.xml'), env, now)).text();

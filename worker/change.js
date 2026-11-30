@@ -58,7 +58,7 @@ export function practiceStats(rows, entries) {
 export function ics(title, when, then, startDate, days) {
   const d = String(startDate).replace(/-/g, "");
   const clean = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, " ");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unlearn//Plan//EN", "BEGIN:VEVENT", "UID:" + d + "-" + clean(title).replace(/\W+/g, "-").toLowerCase() + "@unlearn.ultrastable.org",
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unlearn//Plan//EN", "BEGIN:VEVENT", "UID:" + d + "-" + clean(title).replace(/\W+/g, "-").toLowerCase() + "@unlearn.ultrastable.app",
     "DTSTAMP:" + d + "T000000Z", "DTSTART;VALUE=DATE:" + d, "RRULE:FREQ=DAILY;COUNT=" + days, "SUMMARY:" + clean(title),
-    "DESCRIPTION:" + clean("When " + when + ", " + then + ". Check in at https://unlearn.ultrastable.org/plan"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    "DESCRIPTION:" + clean("When " + when + ", " + then + ". Check in at https://unlearn.ultrastable.app/plan"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
