@@ -396,13 +396,13 @@ export async function handle(req, env, now = Date.now(), ctx = null) {
     if (p === "/plan") return html(planPage());
     if (p === "/api/practices.json") {
       const st = await planStats(db);
-      return J({ ok: true, practices: ENTRIES.filter(e => e.change).map(e => ({ id: e.id, url: "https://unlearn.ultrastable.org/e/" + e.id, name: e.change.name, belief: e.belief, strength: e.strength, direction: e.direction, days: e.change.days, tiny: e.change.tiny, plans: e.change.plans.map(([when, then]) => ({ when, then })), readers: st[e.id] || { started: 0, kept: 0, stopped: 0, done: 0, missed: 0 } })) });
+      return J({ ok: true, practices: ENTRIES.filter(e => e.change).map(e => ({ id: e.id, url: "https://unlearn.ultrastable.app/e/" + e.id, name: e.change.name, belief: e.belief, strength: e.strength, direction: e.direction, days: e.change.days, tiny: e.change.tiny, plans: e.change.plans.map(([when, then]) => ({ when, then })), readers: st[e.id] || { started: 0, kept: 0, stopped: 0, done: 0, missed: 0 } })) });
     }
     if (p === "/search") return html(searchPage(u.searchParams.get("q") || ""));
     if (p === "/play") return html(playPage());
     if (p === "/how") return html(howPage({ fresh: freshness(await checkedMap(db), now), metrics: await encyclopediaMetrics(db, now) }));
     if (p === "/sitemap.xml") return new Response(sitemap((await published(db, now)).map(c => c.id)), { headers: { "content-type": "application/xml; charset=utf-8" } });
-    if (p === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: https://unlearn.ultrastable.org/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
+    if (p === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: https://unlearn.ultrastable.app/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
     if (p === "/api/entries.json") {
       const all = (await db.prepare("SELECT key, entry, doi FROM sources WHERE doi IS NOT NULL").all()).results || [];
       const dmap = {}; for (const r of all) (dmap[r.entry] = dmap[r.entry] || {})[Number(r.key.split("#")[1])] = r.doi;

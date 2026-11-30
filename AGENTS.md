@@ -9,7 +9,7 @@ lifecycle.json, runway.json) and the platform rules every agent follows live in 
 
 - Test: `node --test worker/*.test.mjs` (CI runs it on every pull request).
 - Deploy: the platform builds this repository's `main` into the `ultrastable-unlearn` Worker (D1 `ultrastable-unlearn`, Workers AI, hourly
-  cron, `unlearn.ultrastable.org`). Nothing here holds a credential.
+  cron, `unlearn.ultrastable.app`). Nothing here holds a credential.
 - Honest grading: nothing publishes on an unverified citation; a model may only label or re-word, never add a number, a name or a source.
 - No child accounts and no child data; no cookies; reader taps are anonymous counts.
 - Vendored core files stay current by themselves: `vendor-sync.yml` daily fetches what the core's registry maps for Unlearn, tests, commits to main, and the platform redeploys (`node vendor/ultrastable/tools/vendor_sync.mjs --check` is the probe). Never edit `vendor/` by hand.

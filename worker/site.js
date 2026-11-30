@@ -74,7 +74,7 @@ fieldset.plans{border:0;padding:0;margin:8px 0;display:grid;gap:8px}label.opt{di
 export function layout(title, body, { desc = "", script = "", path = "/" } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc || "Unlearn: popular beliefs where the evidence points another way, with graded evidence and named sources.")}">
-<link rel="canonical" href="https://unlearn.ultrastable.org${esc(path)}"><link rel="alternate" type="application/atom+xml" title="Unlearn: myth of the day" href="/feed.xml"><link rel="alternate" type="application/feed+json" title="Unlearn: myth of the day" href="/feed.json"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style></head><body>
+<link rel="canonical" href="https://unlearn.ultrastable.app${esc(path)}"><link rel="alternate" type="application/atom+xml" title="Unlearn: myth of the day" href="/feed.xml"><link rel="alternate" type="application/feed+json" title="Unlearn: myth of the day" href="/feed.json"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style></head><body>
 <header class="top"><nav aria-label="Main"><a class="brand" href="/">Un<span>learn</span></a><a href="/today">Today</a><a href="/topics">Topics</a><a href="/change">Change</a><a href="/play">Play</a><a href="/lab">Lab</a><a href="/graph">Graph</a><a href="/how">How it works</a><a href="/coach">Coach a child</a></nav></header>
 <main>${body}${statementsHtml(SPEC, path)}</main>
 <footer>Unlearn runs on <a href="https://ultrastable.io">Ultrastable</a>, the foundation for any autonomous system. Every entry cites its sources; an hourly loop checks them and watches for new reviews. Data: <a href="/api/entries.json">/api/entries.json</a>. Follow along: <a href="/feed.xml">feed</a>.${SIBLINGS.length ? ` Also run on Ultrastable: ${SIBLINGS.map(x => `<a href="${esc(x.home)}">${esc(x.name)}</a>`).join(", ")}.` : ""}<br>${footerLinks(SPEC)}</footer>
@@ -212,11 +212,11 @@ ${metrics.change && metrics.change.trials_started ? `<div class="stats"><div><b>
 
 export function sitemap(drafts = []) {
   const urls = ["/", "/topics", "/change", "/plan", "/play", "/lab", "/graph", "/how", "/coach", ...drafts.map(id => "/d/" + id), ...CATEGORIES.map(c => "/topics/" + c.id), ...ENTRIES.map(e => "/e/" + e.id)];
-  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>https://unlearn.ultrastable.org${u}</loc></url>`).join("")}</urlset>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>https://unlearn.ultrastable.app${u}</loc></url>`).join("")}</urlset>`;
 }
 
 export function entryJson(e, dois = {}) {
-  return { id: e.id, url: "https://unlearn.ultrastable.org/e/" + e.id, category: e.cat, belief: e.belief, strength: e.strength, direction: e.direction,
+  return { id: e.id, url: "https://unlearn.ultrastable.app/e/" + e.id, category: e.cat, belief: e.belief, strength: e.strength, direction: e.direction,
     why_it_feels_true: e.feels, guess: e.guess, evidence: e.says, where_it_slips: e.slip, instead: e.instead, still_holds: e.holds,
     sources: e.sources.map((s, i) => ({ ...s, doi: dois[i] || null })), watch_query: e.query, related: e.related || [] };
 }
@@ -250,7 +250,7 @@ ${d.story ? `<ol class="timeline"><li><span class="k">The famous story</span>${e
 const xesc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 // Items shared by the Atom feed and the JSON Feed (STICKY-1 reads the JSON one): one list, two formats, so they never disagree.
 export function feedItems(now, drafts = [], pick = null) {
-  const base = "https://unlearn.ultrastable.org", day = Math.floor(now / 86400000);
+  const base = "https://unlearn.ultrastable.app", day = Math.floor(now / 86400000);
   const items = [];
   for (let k = 0; k < 30; k++) {
     const t = (day - k) * 86400000, e = (pick || mythOfDay)(t);
@@ -262,13 +262,13 @@ export function feedItems(now, drafts = [], pick = null) {
   return items;
 }
 export function feed(now, drafts = [], pick = null) {
-  const base = "https://unlearn.ultrastable.org", items = feedItems(now, drafts, pick);
+  const base = "https://unlearn.ultrastable.app", items = feedItems(now, drafts, pick);
   return `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Unlearn: myth of the day</title><link href="${base}/"/><link rel="self" href="${base}/feed.xml"/><id>${base}/feed.xml</id><updated>${items.length ? items[0].at : new Date(now).toISOString()}</updated>
 ${items.map(i => `<entry><title>${xesc(i.title)}</title><link href="${xesc(i.url)}"/><id>${xesc(i.id)}</id><updated>${i.at}</updated><summary>${xesc(i.text)}</summary></entry>`).join("\n")}</feed>`;
 }
 // JSON Feed 1.1: the content feed the platform's stickiness step reads (instances/ultrastable/progress.json `stickiness.content_feed`).
 export function jsonFeed(now, drafts = [], pick = null) {
-  const base = "https://unlearn.ultrastable.org";
+  const base = "https://unlearn.ultrastable.app";
   return { version: "https://jsonfeed.org/version/1.1", title: "Unlearn: myth of the day", home_page_url: base + "/", feed_url: base + "/feed.json",
     description: "Popular beliefs set against the evidence: a myth of the day and Lab drafts as the loop publishes them. Runs on Ultrastable.",
     items: feedItems(now, drafts, pick).map(i => ({ id: i.id, url: i.url, title: i.title, content_text: i.text, date_published: i.at, tags: i.tags, _kind: i.kind, _depth: i.depth })) };
@@ -286,7 +286,7 @@ function savePlans(p){try{localStorage.setItem(PK,JSON.stringify(p));return true
 function today(){return Math.floor(Date.now()/864e5)}const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ev(entry,event,plan){fetch('/api/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({entry:entry,event:event,plan:plan})}).catch(()=>{})}
 function cal(p){const d=new Date(today()*864e5).toISOString().slice(0,10).replace(/-/g,''),c=s=>String(s).replace(/[\\\;,]/g,m=>'\\\\'+m);
-const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Unlearn//Plan//EN','BEGIN:VEVENT','UID:'+d+'-'+p.entry+'@unlearn.ultrastable.org','DTSTAMP:'+d+'T000000Z','DTSTART;VALUE=DATE:'+d,'RRULE:FREQ=DAILY;COUNT='+p.days,'SUMMARY:'+c(p.name),'DESCRIPTION:'+c('When '+p.when+', '+p.then+'. Check in at https://unlearn.ultrastable.org/plan'),'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Unlearn//Plan//EN','BEGIN:VEVENT','UID:'+d+'-'+p.entry+'@unlearn.ultrastable.app','DTSTAMP:'+d+'T000000Z','DTSTART;VALUE=DATE:'+d,'RRULE:FREQ=DAILY;COUNT='+p.days,'SUMMARY:'+c(p.name),'DESCRIPTION:'+c('When '+p.when+', '+p.then+'. Check in at https://unlearn.ultrastable.app/plan'),'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='unlearn-plan.ics';document.body.appendChild(a);a.click();a.remove()}
 function tell(p,out){const t='My plan for the next '+p.days+' days: when '+p.when+', I will '+p.then+'. Will you ask me how it went in a week?';
 if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{if(out)out.textContent='Copied. Paste it to someone you trust.'}).catch(()=>{})}`;

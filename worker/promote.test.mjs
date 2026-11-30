@@ -29,7 +29,7 @@ test('the queue posts entries with the hook and the entry link, inside the limit
   const q = socialQueue(Date.parse('2026-12-01T12:00:00Z'));
   assert.equal(q.refused.length, 0, JSON.stringify(q.refused));
   assert.ok(q.posts.length >= 10);
-  for (const p of q.posts) { assert.ok(p.text.includes(HOOK) && p.text.includes('https://unlearn.ultrastable.org/e/')); assert.ok(p.text.length <= 300); assert.equal(p.tenant, 'unlearn'); }
+  for (const p of q.posts) { assert.ok(p.text.includes(HOOK) && p.text.includes('https://unlearn.ultrastable.app/e/')); assert.ok(p.text.length <= 300); assert.equal(p.tenant, 'unlearn'); }
   // every entry fits the 300-character limit when its turn comes
   const all = socialQueue(Date.parse('2027-03-01T00:00:00Z'));
   assert.equal(all.refused.length, 0);
