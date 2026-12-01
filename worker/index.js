@@ -451,6 +451,13 @@ export async function handle(req, env, now = Date.now(), ctx = null) {
     const phase = await getState(db, "phase", 1);
     return new Response(page({ phase, ages: AGE_BANDS }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   }
+  if (u.pathname === "/api/outcomes" && req.method === "GET") {  // COVERAGE-1: the goals the platform's managers read, computed per request
+    const m = await computeMetrics(db, now);
+    return J({ ok: true, measured_at: new Date(now).toISOString(), metrics: [
+      { id: "explorations_7d", value: m.explorations_7d || 0, direction: "up", unit: "explorations" },
+      { id: "explorations_total", value: m.explorations_total || 0, direction: "up", unit: "explorations" },
+      { id: "leaks", value: Number(m.leaks) || 0, direction: "down", unit: "reports" }] });
+  }
   if (u.pathname === "/api/metrics" && req.method === "GET") {
     const m = await computeMetrics(db, now), phase = await getState(db, "phase", 1);
     return J({ ok: true, phase, metrics: m, gates: gateReport(m), encyclopedia: await encyclopediaMetrics(db, now), measured_at: new Date(now).toISOString() });
