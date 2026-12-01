@@ -24,6 +24,7 @@ export const SPEC = {
     { id: "graph", text: "Every entry, study, researcher, journal, new review and Lab draft on Unlearn is a node in one graph, rebuilt by the hourly loop.", page: "/graph", api: "/api/graph" },
   ],
   internal: [
+    { path: "/api/outcomes", why: "COVERAGE-1: machine feed of this app's goal metrics for the platform's managers; each value is also shown on the home page or its own endpoint" },
     { path: "/api/entries/*", why: "one entry of /api/entries.json by id (the sources statement's data); each entry page /e/<id> shows the same record" },
     { path: "/api/graph/*", why: "sub-routes of the graph statement's endpoint (insights, node, method, health, follow), all shown on /graph" },
     { path: "/api/guess", why: "POST only: records a reader's guess from the entry page; nothing to read" },
