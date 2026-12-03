@@ -2,7 +2,7 @@
 publiccodeYmlVersion: "0"
 name: "Unlearn"
 url: "https://github.com/ultrastable/unlearn"
-landingURL: "https://unlearn.ultrastable.org"
+landingURL: "https://unlearn.ultrastable.app"
 platforms:
   - web
 developmentStatus: stable
@@ -25,5 +25,5 @@ description:
     features:
       - "Every hour the beat resolves cited sources to DOIs and searches for new systematic reviews on each entry's question, surfaces them on the entry and queues the entry for re-grading when they pile up; reader guesses and shift answers re-order what the site shows first, with no person in the middle of the loop"
       - "Runs as Cloudflare Worker ultrastable-unlearn, deployed from this repository's main by the Ultrastable platform"
-      - "Reports its health at https://unlearn.ultrastable.org/health"
-      - "Lists what it states, and the endpoint behind each statement, at https://unlearn.ultrastable.org/claims.json"
+      - "Reports its health at https://unlearn.ultrastable.app/health"
+      - "Lists what it states, and the endpoint behind each statement, at https://unlearn.ultrastable.app/claims.json"

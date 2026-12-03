@@ -4,7 +4,7 @@
  "name": "Unlearn",
  "description": "Unlearn: popular beliefs where the evidence points another way, with graded evidence, named sources and a loop that keeps checking them.",
  "codeRepository": "https://github.com/ultrastable/unlearn",
- "url": "https://unlearn.ultrastable.org",
+ "url": "https://unlearn.ultrastable.app",
  "license": "https://github.com/ultrastable/unlearn/blob/main/LICENSE",
  "author": [
   {

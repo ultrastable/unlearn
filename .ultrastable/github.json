@@ -1,7 +1,7 @@
 {
  "repo": "ultrastable/unlearn",
  "description": "Unlearn: popular beliefs where the evidence points another way, with graded evidence, named sources and a loop that keeps checking them.",
- "homepage": "https://unlearn.ultrastable.org",
+ "homepage": "https://unlearn.ultrastable.app",
  "topics": [
   "autonomous-system",
   "cloudflare-workers",

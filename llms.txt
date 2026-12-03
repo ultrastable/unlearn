@@ -6,10 +6,10 @@ Every hour the beat resolves cited sources to DOIs and searches for new systemat
 
 ## Live
 
-- [Unlearn](https://unlearn.ultrastable.org/): the running system
-- [Health report](https://unlearn.ultrastable.org/health): the result of its last tick
-- [Statements](https://unlearn.ultrastable.org/claims.json): what it states, and the endpoint behind each statement
-- [llms.txt](https://unlearn.ultrastable.org/llms.txt): the index the running system serves, with every route it answers
+- [Unlearn](https://unlearn.ultrastable.app/): the running system
+- [Health report](https://unlearn.ultrastable.app/health): the result of its last tick
+- [Statements](https://unlearn.ultrastable.app/claims.json): what it states, and the endpoint behind each statement
+- [llms.txt](https://unlearn.ultrastable.app/llms.txt): the index the running system serves, with every route it answers
 
 ## Start here
 
